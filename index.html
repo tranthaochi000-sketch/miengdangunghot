@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>MIẾNG DÁN GỪNG</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(to bottom, #fff8e1, #ffebee);
+      color: #4e342e;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 2rem;
+      font-weight: 800;
+      background: linear-gradient(to right, #ff5252, #ff1744);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+      line-height: 1.3;
+    }
+
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+
+    .carousel img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: none;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    .carousel img.active {
+      display: block;
+      opacity: 1;
+    }
+
+    .buy-now {
+      text-align: center;
+      margin: 2rem 0;
+    }
+
+    .buy-now button {
+      background: #ff0000;
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      font-size: 1.2rem;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .buy-now button:hover {
+      background: #ff0000;
+      transform: scale(1.05);
+    }
+
+    .features {
+      background: white;
+      padding: 3rem 2rem;
+      border-radius: 12px;
+      margin-bottom: 3rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .features h2 {
+      text-align: center;
+      color: #f50c0c;
+      margin-bottom: 2rem;
+      font-size: 2rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 1.5rem;
+      background: #fff3e0;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-item i {
+      font-size: 2.5rem;
+      color: #ff0000;
+      margin-bottom: 1rem;
+    }
+
+    .feature-item h3 {
+      color: #4e342e;
+      margin-bottom: 0.5rem;
+    }
+
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #ff0000;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      background: #ff0000;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #b71c1c;
+    }
+
+    .notice, .error {
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: bold;
+      display: none;
+    }
+
+    .notice {
+      color: #2e7d32;
+    }
+
+    .error {
+      color: #d32f2f;
+    }
+
+    .options {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .options label {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      background: #d0bfff;
+      color: #4e342e;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .options input {
+      margin-right: 1rem;
+      width: 24px;
+      height: 24px;
+    }
+
+    .options label:hover {
+      background: #df4641;
+    }
+
+    .options input:checked + span {
+      font-weight: bold;
+      color: #d81b60;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 2.4rem;
+        line-height: 1.3;
+        background: linear-gradient(to right, #ff6f61, #d50000);
+        background-clip: text;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+      }
+
+      .carousel img {
+        height: 280px;
+      }
+
+      .features h2 {
+        font-size: 1.4rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .buy-now button {
+        padding: 0.75rem 1.5rem;
+        font-size: 1rem;
+      }
+
+      .options label {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1900071480814850');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1900071480814850&ev=PageView&noscript=1"
+  /></noscript>
+<!-- End Meta Pixel Code -->
+</head>
+<body>
+  <div class="container">
+    <h1>MIẾNG DÁN GỪNG</h1>
+
+    <div class="carousel">
+      <img src="https://i.postimg.cc/mghcTxz0/299155105-5530621390314291-8176489379528482165-n.jpg" alt="Image 1" class="active">
+      <img src="https://i.postimg.cc/85gsdjKS/298916397-5530620510314379-2442367558563478967-n.jpg" alt="Image 2">
+      <img src="https://i.postimg.cc/j5hqzvnH/FF4-F25-C6-BB44-4-B39-98-E4-B86-C4-ED4-D525.jpg" alt="Image 3">
+      <img src="https://i.postimg.cc/gjSY7JDr/S7e10c48c0b9a4d039575aef55bdef6fb-K.png" alt="Image 4">
+      <img src="https://i.postimg.cc/3Jk7R31C/148-AB9-BE-F322-488-A-AC12-80126-CCBFE77.jpg" alt="Image 5">
+    </div>
+
+    <div class="buy-now">
+      <button onclick="scrollToForm()">Mua Ngay</button>
+    </div>
+
+    <section class="features">
+      <h2>Đặc Điểm Nổi Bật</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <i class="fas fa-seedling"></i>
+          <h3>Nguyên Liệu Tự Nhiên</h3>
+          <p>Miếng dán gừng là một loại sản phẩm hỗ trợ trong việc giảm đau, thư giãn cơ thể, hoặc giúp cải thiện lưu thông máu. Miếng dán này thường được làm từ chiết xuất gừng tươi, kết hợp với các thành phần thảo dược khác, có tác dụng giữ ấm và giảm tình trạng mỏi cơ, khớp.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-heart"></i>
+          <h3>Công dụng:</h3>
+          <p>Giảm đau nhức: Được sử dụng phổ biến để giảm đau nhức cơ, khớp hoặc những cơn đau lưng nhẹ.
+
+            Thư giãn cơ bắp: Có thể giúp làm dịu căng thẳng, mệt mỏi do lao động hoặc vận động mạnh.
+
+            Cải thiện lưu thông máu: Gừng có tính chất kích thích tuần hoàn máu, giúp máu lưu thông tốt hơn ở những vùng da tiếp xúc.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-star"></i>
+          <h3>Cách sử dụng:</h3>
+          <p>Bạn chỉ cần gỡ lớp bảo vệ của miếng dán và dán lên vùng da cần điều trị (chẳng hạn như lưng, cổ, vai, hoặc các khớp).
+
+            Thông thường, miếng dán có thể giữ nguyên trên cơ thể trong vài giờ, tùy thuộc vào độ nhạy cảm của da và chỉ dẫn của nhà sản xuất.</p>
+        </div>
+        <div class="feature-item">
+          <i class="fas fa-leaf"></i>
+          <h3>Lưu ý:</h3>
+          <p>Tránh dán lên vùng da bị tổn thương hoặc da quá nhạy cảm.
+
+            Nếu có hiện tượng kích ứng hoặc đỏ da, cần ngừng sử dụng ngay.</p>
+        </div>
+      </div>
+    </section>
+
+    <form id="orderForm">
+      <input type="text" name="name" placeholder="Họ và tên" required>
+      <input type="tel" name="phone" placeholder="Số điện thoại" pattern="[0-9]{10}" required>
+      <textarea name="address" placeholder="Địa chỉ giao hàng" required></textarea>
+
+      <div class="options">
+        <label for="option1">
+          <input type="checkbox" name="product" value="1 gói - 40.000đ + 30k ship" id="option1">
+          <span>Combo 2 gói - 170.000đ + 30k ship</span>
+        </label>
+        <label for="option2">
+          <input type="checkbox" name="product" value="Combo 2 gói - 80.000đ + 30k ship" id="option2">
+          <span>Combo 3 gói - 250.000đ + miễn ship</span>
+        </label>
+        <label for="option3">
+          <input type="checkbox" name="product" value="Combo 3 gói - 120.000đ + 30k ship" id="option3">
+          <span>Combo 5 gói - 350.000đ + miễn ship</span>
+        </label>
+        <label for="option4">
+          <input type="checkbox" name="product" value="Combo 5 gói - 200.000đ + miễn ship" id="option4">
+          <span>Combo 10 gói + Tặng 1 - 700.000đ + miễn ship</span>
+        </label>
+      </div>
+
+      <button type="submit">Gửi Đơn Hàng</button>
+    </form>
+
+    <div class="notice" id="notice">Đơn hàng đã gửi thành công! Chúng tôi sẽ liên hệ với bạn sớm nhất.</div>
+    <div class="error" id="errorNotice">Có lỗi xảy ra. Vui lòng thử lại.</div>
+  </div>
+
+  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+  <script>
+    const images = document.querySelectorAll('.carousel img');
+    let currentIndex = 0;
+
+    function showImage(index) {
+      images.forEach((img, i) => {
+        img.classList.remove('active');
+        if (i === index) {
+          img.classList.add('active');
+        }
+      });
+    }
+
+    setInterval(() => {
+      currentIndex = (currentIndex + 1) % images.length;
+      showImage(currentIndex);
+    }, 3000);
+
+    function scrollToForm() {
+      document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const form = document.getElementById('orderForm');
+    const notice = document.getElementById('notice');
+    const errorNotice = document.getElementById('errorNotice');
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbx61LAeeV6YY1xCQBqH4kGmWdzf-mdhNRpUNCDyXduk8f5aFWooNqnI3ux5fctvCsVZ/exec';
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const selectedProducts = [];
+      const selectedCheckboxes = document.querySelectorAll('input[name="product"]:checked');
+      selectedCheckboxes.forEach(checkbox => {
+        selectedProducts.push(checkbox.value);
+      });
+
+      if (selectedProducts.length === 0) {
+        errorNotice.textContent = 'Vui lòng chọn ít nhất một sản phẩm.';
+        errorNotice.style.display = 'block';
+        notice.style.display = 'none';
+        return;
+      }
+
+      const formData = new FormData(form);
+      formData.append('products', selectedProducts.join(', '));
+
+      fetch(scriptURL, {
+        method: 'POST',
+        body: formData
+      }).then(response => response.json())
+        .then(data => {
+          if (data.status === 'success') {
+            form.reset();
+            notice.style.display = 'block';
+            errorNotice.style.display = 'none';
+          } else {
+            errorNotice.textContent = data.message || 'Có lỗi xảy ra. Vui lòng thử lại.';
+            errorNotice.style.display = 'block';
+            notice.style.display = 'none';
+          }
+        }).catch(error => {
+          console.error("Lỗi:", error);
+          errorNotice.textContent = 'Có lỗi xảy ra. Vui lòng thử lại.';
+          errorNotice.style.display = 'block';
+          notice.style.display = 'none';
+        });
+    });
+  </script>
+</body>
+</html>
